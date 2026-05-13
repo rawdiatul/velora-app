@@ -10,7 +10,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
         <i class="ph-fill ph-compass"></i>
         <span>Jelajah</span>
     </a>
-    <a href="chat.php" class="nav-item <?php echo ($current_page == 'chat.php') ? 'active' : ''; ?>">
+    <a href="messages.php" class="nav-item <?php echo ($current_page == 'messages.php') ? 'active' : ''; ?>">
         <i class="ph-fill ph-chat-circle-dots"></i>
         <span>Pesan</span>
     </a>

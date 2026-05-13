@@ -13,7 +13,7 @@ $user_id = $_SESSION['user']['id'];
 if(isset($_POST['join_circle'])){
     $circle_id = mysqli_real_escape_string($conn, $_POST['circle_id']);
     mysqli_query($conn, "INSERT INTO circle_members (circle_id, user_id) VALUES ('$circle_id', '$user_id')");
-    header("Location: circle_chat.php?id=$circle_id");
+    header("Location: circle_messages.php?id=$circle_id");
     exit();
 }
 
@@ -42,7 +42,7 @@ include 'includes/header.php';
         <h3 class="mb-10">Lingkaran Saya</h3>
         <div style="display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;">
             <?php while($my_circle = mysqli_fetch_assoc($my_circles_query)): ?>
-                <a href="circle_chat.php?id=<?php echo $my_circle['id']; ?>" style="text-decoration: none; color: inherit;">
+                <a href="circle_messages.php?id=<?php echo $my_circle['id']; ?>" style="text-decoration: none; color: inherit;">
                     <div style="min-width: 120px; text-align: center;">
                         <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--soft-blue), var(--primary-blue)); border-radius: 24px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; color: var(--white); box-shadow: 0 8px 16px var(--shadow);">
                             <i class="ph-fill ph-circles-three" style="font-size: 32px;"></i>

@@ -11,7 +11,7 @@ $user = $_SESSION['user'];
 $user_id = $user['id'];
 
 if(!isset($_GET['user_id'])){
-    header("Location: chat.php");
+    header("Location: messages.php");
     exit();
 }
 
@@ -22,7 +22,7 @@ $receiver_query = mysqli_query($conn, "SELECT * FROM users WHERE id = '$receiver
 $receiver = mysqli_fetch_assoc($receiver_query);
 
 if(!$receiver){
-    header("Location: chat.php");
+    header("Location: messages.php");
     exit();
 }
 
@@ -32,7 +32,7 @@ if(isset($_POST['send'])){
     if(!empty($message)){
         mysqli_query($conn, "INSERT INTO chats (sender_id, receiver_id, message) VALUES ('$user_id', '$receiver_id', '$message')");
     }
-    header("Location: chat_detail.php?user_id=$receiver_id");
+    header("Location: message_detail.php?user_id=$receiver_id");
     exit();
 }
 
@@ -51,7 +51,7 @@ include 'includes/header.php';
     <!-- Chat Header -->
     <header class="flex-between" style="padding: 15px 20px; background: var(--white); border-bottom: 1px solid var(--soft-neutral); z-index: 10;">
         <div style="display: flex; align-items: center; gap: 12px;">
-            <i class="ph ph-arrow-left" style="font-size: 24px; color: var(--primary-blue); cursor: pointer;" onclick="window.location.href='chat.php'"></i>
+            <i class="ph ph-arrow-left" style="font-size: 24px; color: var(--primary-blue); cursor: pointer;" onclick="window.location.href='messages.php'"></i>
             <div class="avatar" style="width: 40px; height: 40px; background: <?php echo $receiver['profile_picture'] ? 'url('.$receiver['profile_picture'].')' : '#BAD6EB'; ?>; background-size: cover;"></div>
             <div>
                 <h4 style="font-size: 16px; font-weight: 600;"><?php echo htmlspecialchars($receiver['username']); ?></h4>

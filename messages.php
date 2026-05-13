@@ -50,7 +50,7 @@ include 'includes/header.php';
             mysqli_data_seek($chats_query, 0);
             while($chat_user = mysqli_fetch_assoc($chats_query)): 
             ?>
-            <div style="display: flex; flex-direction: column; align-items: center; min-width: 64px; cursor: pointer;" onclick="window.location.href='chat_detail.php?user_id=<?php echo $chat_user['id']; ?>'">
+            <div style="display: flex; flex-direction: column; align-items: center; min-width: 64px; cursor: pointer;" onclick="window.location.href='message_detail.php?user_id=<?php echo $chat_user['id']; ?>'">
                 <div class="avatar" style="width: 56px; height: 56px; border: 2px solid var(--white); box-shadow: 0 4px 12px var(--shadow); background: <?php echo $chat_user['profile_picture'] ? 'url('.$chat_user['profile_picture'].')' : '#BAD6EB'; ?>; background-size: cover;"></div>
                 <span style="font-size: 11px; font-weight: 500;"><?php echo htmlspecialchars($chat_user['username']); ?></span>
             </div>
@@ -68,7 +68,7 @@ include 'includes/header.php';
                 $last_msg_query = mysqli_query($conn, "SELECT * FROM chats WHERE (sender_id = '$user_id' AND receiver_id = '{$chat_user['id']}') OR (sender_id = '{$chat_user['id']}' AND receiver_id = '$user_id') ORDER BY created_at DESC LIMIT 1");
                 $last_msg = mysqli_fetch_assoc($last_msg_query);
         ?>
-        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px; cursor: pointer;" onclick="window.location.href='chat_detail.php?user_id=<?php echo $chat_user['id']; ?>'">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px; cursor: pointer;" onclick="window.location.href='message_detail.php?user_id=<?php echo $chat_user['id']; ?>'">
             <div class="avatar" style="width: 64px; height: 64px; background: <?php echo $chat_user['profile_picture'] ? 'url('.$chat_user['profile_picture'].')' : '#BAD6EB'; ?>; background-size: cover;"></div>
             <div style="flex: 1; border-bottom: 1px solid var(--soft-neutral); padding-bottom: 12px;">
                 <div class="flex-between">

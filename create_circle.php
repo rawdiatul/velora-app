@@ -21,7 +21,7 @@ if(isset($_POST['create'])){
         $new_id = mysqli_insert_id($conn);
         // Automatically join the creator
         mysqli_query($conn, "INSERT INTO circle_members (circle_id, user_id) VALUES ('$new_id', '$user_id')");
-        header("Location: circle_chat.php?id=$new_id");
+        header("Location: circle_messages.php?id=$new_id");
         exit();
     } else {
         $error = "Gagal membuat lingkaran.";

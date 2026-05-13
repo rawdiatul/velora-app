@@ -69,7 +69,7 @@ include 'includes/header.php';
                         <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--warm-cream); border: 1px solid var(--pale-sky); display: flex; align-items: center; justify-content: center; color: var(--gray-dark); box-shadow: 0 4px 12px var(--shadow); cursor: pointer;" onclick="nextCard()">
                             <i class="ph ph-x" style="font-size: 28px;"></i>
                         </div>
-                        <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--primary-blue); display: flex; align-items: center; justify-content: center; color: var(--white); box-shadow: 0 8px 20px rgba(51, 78, 172, 0.3); cursor: pointer;" onclick="window.location.href='chat.php?user_id=<?php echo $other['id']; ?>'">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--primary-blue); display: flex; align-items: center; justify-content: center; color: var(--white); box-shadow: 0 8px 20px rgba(51, 78, 172, 0.3); cursor: pointer;" onclick="window.location.href='messages.php?user_id=<?php echo $other['id']; ?>'">
                             <i class="ph ph-heart" style="font-size: 28px;"></i>
                         </div>
                     </div>
