@@ -2,7 +2,7 @@
 
 **Velora** adalah aplikasi jejaring sosial modern yang dirancang khusus untuk generasi Z. Mengusung estetika *Premium Soft-Y2K* dengan fitur-fitur interaktif yang dinamis dan responsif.
 
-![Banner Velora](assets/img/banner.png)
+![Banner Velora]<img width="1672" height="816" alt="banner" src="https://github.com/user-attachments/assets/ca927192-e142-4d50-8d94-f5f404d2bede" />
 
 ## 🚀 Fitur Utama
 
@@ -44,9 +44,9 @@ Ingin mencoba Velora di komputer kamu? Ikuti langkah berikut:
 
 | Beranda | Profil |
 | :---: | :---: |
-| ![Home](assets/img/beranda.png) | ![Profile]((assets/img/profile.png) |
+| ![Home]<img width="1912" height="907" alt="beranda" src="https://github.com/user-attachments/assets/d1649ed5-7ead-4324-9a09-3900764b6730" />| ![Profile]<img width="1907" height="907" alt="profile" src="https://github.com/user-attachments/assets/6176835f-e64e-4591-a474-30591a450a60" />|
 
 ---
 
-Made with 💖 by **Rawdiatul Jannah<img width="1672" height="816" alt="Screenshot 2026-05-14 005822" src="https://github.com/user-attachments/assets/197e9ded-4c97-484c-a80d-94d80988d593" />
+Made with 💖 by **Rawdiatul Jannah
 ** as a Portfolio Project.
