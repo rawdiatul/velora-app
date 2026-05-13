@@ -4,7 +4,7 @@ $conn = mysqli_connect(
     "localhost",
     "root",
     "",
-    "viora_db"
+    "velora_db"
 );
 
 if(!$conn){

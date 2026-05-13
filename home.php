@@ -34,8 +34,17 @@ if(isset($_POST['post'])){
     exit();
 }
 
-// Fetch Posts
-$posts_query = mysqli_query($conn, "SELECT posts.*, users.username, users.profile_picture FROM posts JOIN users ON posts.user_id = users.id ORDER BY posts.created_at DESC");
+// Fetch Posts with Like and Comment counts
+$current_user_id = $user['id'];
+$posts_query = mysqli_query($conn, "
+    SELECT posts.*, users.username, users.profile_picture, 
+    (SELECT COUNT(*) FROM likes WHERE post_id = posts.id) as likes_count,
+    (SELECT COUNT(*) FROM comments WHERE post_id = posts.id) as comments_count,
+    (SELECT COUNT(*) FROM likes WHERE post_id = posts.id AND user_id = '$current_user_id') as is_liked
+    FROM posts 
+    JOIN users ON posts.user_id = users.id 
+    ORDER BY posts.created_at DESC
+");
 
 include 'includes/header.php'; 
 ?>
@@ -100,8 +109,14 @@ include 'includes/header.php';
                         <?php endif; ?>
                     </div>
                     <div class="post-actions">
-                        <div class="action-btn"><i class="ph ph-heart"></i> 0</div>
-                        <div class="action-btn"><i class="ph ph-chat-circle"></i> 0</div>
+                        <div class="action-btn <?php echo $post['is_liked'] ? 'active' : ''; ?>" onclick="likePost(<?php echo $post['id']; ?>, this)">
+                            <i class="<?php echo $post['is_liked'] ? 'ph-fill ph-heart' : 'ph ph-heart'; ?>" style="color: <?php echo $post['is_liked'] ? '#ff4d4d' : 'inherit'; ?>;"></i> 
+                            <span><?php echo $post['likes_count']; ?></span>
+                        </div>
+                        <div class="action-btn" onclick="window.location.href='post_detail.php?id=<?php echo $post['id']; ?>'">
+                            <i class="ph ph-chat-circle"></i> 
+                            <span><?php echo $post['comments_count']; ?></span>
+                        </div>
                         <div class="action-btn"><i class="ph ph-share-network"></i></div>
                     </div>
                 </div>
@@ -135,10 +150,32 @@ include 'includes/header.php';
     </div>
 </div>
 
-<?php include 'includes/navbar.php'; ?>
-<script src="assets/js/main.js"></script>
-</body>
-</html>
+<script>
+function likePost(postId, btn) {
+    const icon = btn.querySelector('i');
+    const countSpan = btn.querySelector('span');
+    
+    fetch('like_post.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'post_id=' + postId
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === 'liked') {
+            icon.classList.remove('ph');
+            icon.classList.add('ph-fill');
+            icon.style.color = '#ff4d4d';
+            countSpan.innerText = parseInt(countSpan.innerText) + 1;
+        } else if(data.status === 'unliked') {
+            icon.classList.remove('ph-fill');
+            icon.classList.add('ph');
+            icon.style.color = 'inherit';
+            countSpan.innerText = parseInt(countSpan.innerText) - 1;
+        }
+    });
+}
+</script>
 
 <?php include 'includes/navbar.php'; ?>
 <script src="assets/js/main.js"></script>
