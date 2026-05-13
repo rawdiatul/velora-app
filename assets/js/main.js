@@ -1,6 +1,6 @@
-// Viora App Logic
+// Velora App Logic
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Viora App Initialized');
+    console.log('Velora App Initialized');
     
     // Splash Screen Transition
     const splash = document.getElementById('splash-screen');
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     
-    window.Viora = {
+    window.Velora = {
         openModal,
         closeModal
     };

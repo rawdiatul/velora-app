@@ -137,7 +137,7 @@ include 'includes/header.php';
     <div class="modal-content">
         <div class="flex-between mb-10">
             <h3>Buat Postingan</h3>
-            <i class="ph ph-x" style="font-size: 24px;" onclick="Viora.closeModal('create-post-modal')"></i>
+            <i class="ph ph-x" style="font-size: 24px;" onclick="Velora.closeModal('create-post-modal')"></i>
         </div>
         <form action="" method="POST" enctype="multipart/form-data">
             <textarea name="content" class="input-field" style="height: 120px; resize: none; margin-top: 16px;" placeholder="Apa yang ada di pikiranmu?" required></textarea>

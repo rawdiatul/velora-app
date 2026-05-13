@@ -1,6 +1,6 @@
--- Database: viora_db
-CREATE DATABASE IF NOT EXISTS viora_db;
-USE viora_db;
+-- Database: velora_db
+CREATE DATABASE IF NOT EXISTS velora_db;
+USE velora_db;
 
 -- Table: users
 CREATE TABLE IF NOT EXISTS users (

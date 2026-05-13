@@ -77,7 +77,7 @@ include 'includes/header.php';
         <!-- Avatar & Actions -->
         <div style="padding: 0 20px; position: relative; margin-top: -50px; display: flex; justify-content: space-between; align-items: flex-end;">
             <div class="avatar" style="width: 100px; height: 100px; border: var(--border-soft); box-shadow: var(--glow-pink); background: <?php echo $user['profile_picture'] ? 'url('.$user['profile_picture'].')' : 'var(--white)'; ?>; background-size: cover; background-position: center; border-radius: 20px;"></div>
-            <button class="btn btn-primary" style="width: auto; padding: 10px 20px; font-size: 14px; border-radius: 12px;" onclick="Viora.openModal('edit-profile-modal')">Edit Profil</button>
+            <button class="btn btn-primary" style="width: auto; padding: 10px 20px; font-size: 14px; border-radius: 12px;" onclick="Velora.openModal('edit-profile-modal')">Edit Profil</button>
         </div>
     </div>
 
@@ -164,7 +164,7 @@ include 'includes/header.php';
     <div class="modal-content">
         <div class="flex-between mb-10">
             <h3>Update Profile</h3>
-            <i class="ph ph-x" style="font-size: 24px;" onclick="Viora.closeModal('edit-profile-modal')"></i>
+            <i class="ph ph-x" style="font-size: 24px;" onclick="Velora.closeModal('edit-profile-modal')"></i>
         </div>
         <form action="" method="POST" enctype="multipart/form-data">
             <div class="text-center mb-20">

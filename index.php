@@ -10,7 +10,7 @@ $target = isset($_SESSION['user']) ? 'home.php' : 'login.php';
     <div class="logo-wrapper">
         <div class="logo-icon"></div>
     </div>
-    <h1 style="font-size: 40px; letter-spacing: -1px;">Viora</h1>
+    <h1 style="font-size: 40px; letter-spacing: -1px;">Velora</h1>
     <p style="margin-top: 8px; color: var(--soft-blue); font-weight: 500;">Your Cozy Social Vibe</p>
 
     <?php 

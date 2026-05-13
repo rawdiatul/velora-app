@@ -33,7 +33,7 @@ Ingin mencoba Velora di komputer kamu? Ikuti langkah berikut:
 2. **Siapkan Database**
    - Buka phpMyAdmin.
    - Buat database baru bernama `velora_db`.
-   - Import file `viora_db.sql` ke dalam database tersebut.
+   - Import file `velora_db.sql` ke dalam database tersebut.
 3. **Konfigurasi Database**
    - Sesuaikan file `config/database.php` dengan user dan password MySQL kamu.
 4. **Jalankan Aplikasi**
