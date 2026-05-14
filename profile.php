@@ -68,7 +68,10 @@ include 'includes/header.php';
             <div style="position: absolute; top: 15px; left: 15px; display: flex; gap: 10px;">
                  <i class="ph ph-arrow-left" style="font-size: 24px; color: var(--white); cursor: pointer; text-shadow: 2px 2px var(--cyber-black);" onclick="window.history.back()"></i>
             </div>
-            <div style="position: absolute; top: 15px; right: 15px; display: flex; gap: 15px;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; gap: 15px; align-items: center;">
+                 <?php if($user['role'] === 'admin'): ?>
+                    <i class="ph ph-shield-check" style="font-size: 24px; color: var(--neon-cyan); cursor: pointer; text-shadow: 2px 2px var(--cyber-black);" onclick="window.location.href='admin/dashboard.php'" title="Admin Panel"></i>
+                 <?php endif; ?>
                  <i class="ph ph-gear" style="font-size: 24px; color: var(--white); cursor: pointer; text-shadow: 2px 2px var(--cyber-black);" onclick="window.location.href='settings.php'"></i>
                  <i class="ph ph-sign-out" style="font-size: 24px; color: #ff4d4d; cursor: pointer; text-shadow: 2px 2px var(--cyber-black);" onclick="window.location.href='logout.php'"></i>
             </div>

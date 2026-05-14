@@ -16,7 +16,11 @@ if(isset($_POST['login'])){
                 $error = "Akun Anda telah diblokir oleh admin!";
             } else {
                 $_SESSION['user'] = $user;
-                header("Location: home.php");
+                if($user['role'] === 'admin'){
+                    header("Location: admin/dashboard.php");
+                } else {
+                    header("Location: home.php");
+                }
                 exit();
             }
         } else {
