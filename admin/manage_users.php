@@ -32,6 +32,20 @@ if(isset($_GET['toggle_role'])){
     exit();
 }
 
+// Handle Toggle Ban
+if(isset($_GET['toggle_ban'])){
+    $id = mysqli_real_escape_string($conn, $_GET['toggle_ban']);
+    $user_query = mysqli_query($conn, "SELECT is_banned FROM users WHERE id = '$id'");
+    $u = mysqli_fetch_assoc($user_query);
+    $new_status = ($u['is_banned'] == 1) ? 0 : 1;
+    
+    if($id != $_SESSION['user']['id']){
+        mysqli_query($conn, "UPDATE users SET is_banned = '$new_status' WHERE id = '$id'");
+    }
+    header("Location: manage_users.php");
+    exit();
+}
+
 $users = mysqli_query($conn, "SELECT * FROM users ORDER BY id ASC");
 ?>
 <!DOCTYPE html>
@@ -64,6 +78,7 @@ $users = mysqli_query($conn, "SELECT * FROM users ORDER BY id ASC");
             <a href="dashboard.php" class="nav-link"><i class="ph ph-chart-pie"></i> Dashboard</a>
             <a href="manage_users.php" class="nav-link active"><i class="ph ph-users"></i> Pengguna</a>
             <a href="manage_content.php" class="nav-link"><i class="ph ph-article"></i> Konten</a>
+            <a href="manage_reports.php" class="nav-link"><i class="ph ph-warning"></i> Laporan</a>
             <a href="../home.php" class="nav-link" style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;"><i class="ph ph-house"></i> Kembali ke App</a>
         </nav>
     </div>
@@ -92,10 +107,16 @@ $users = mysqli_query($conn, "SELECT * FROM users ORDER BY id ASC");
                         </div>
                     </td>
                     <td><?php echo htmlspecialchars($u['email']); ?></td>
-                    <td><span style="padding: 4px 8px; border-radius: 6px; background: <?php echo $u['role'] == 'admin' ? 'var(--primary-pink)' : 'var(--soft-lavender)'; ?>; color: <?php echo $u['role'] == 'admin' ? 'white' : 'black'; ?>; font-size: 10px; font-weight: 800;"><?php echo strtoupper($u['role']); ?></span></td>
+                    <td>
+                        <span style="padding: 4px 8px; border-radius: 6px; background: <?php echo $u['role'] == 'admin' ? 'var(--primary-pink)' : 'var(--soft-lavender)'; ?>; color: <?php echo $u['role'] == 'admin' ? 'white' : 'black'; ?>; font-size: 10px; font-weight: 800;"><?php echo strtoupper($u['role']); ?></span>
+                        <?php if($u['is_banned']): ?>
+                            <span style="padding: 4px 8px; border-radius: 6px; background: #ff4d4d; color: white; font-size: 10px; font-weight: 800; margin-left: 5px;">BANNED</span>
+                        <?php endif; ?>
+                    </td>
                     <td>
                         <?php if($u['id'] != $_SESSION['user']['id']): ?>
                             <a href="?toggle_role=<?php echo $u['id']; ?>" class="action-btn" style="background: var(--neon-cyan); color: black;">Ubah Role</a>
+                            <a href="?toggle_ban=<?php echo $u['id']; ?>" class="action-btn" style="background: <?php echo $u['is_banned'] ? '#2ecc71' : '#f39c12'; ?>; color: white;"><?php echo $u['is_banned'] ? 'Unban' : 'Ban'; ?></a>
                             <a href="?delete=<?php echo $u['id']; ?>" class="action-btn" style="background: #ff4d4d; color: white;" onclick="return confirm('Hapus user ini?')">Hapus</a>
                         <?php else: ?>
                             <span style="font-size: 11px; font-style: italic; color: var(--gray-dark);">Anda sendiri</span>

@@ -17,6 +17,18 @@ $total_messages = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
 // Recent Users
 $recent_users = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DESC LIMIT 5");
 
+// User Growth Data (Last 7 Days)
+$growth_labels = [];
+$growth_data = [];
+for($i = 6; $i >= 0; $i--){
+    $date = date('Y-m-d', strtotime("-$i days"));
+    $display_date = date('d M', strtotime("-$i days"));
+    $count_query = mysqli_query($conn, "SELECT COUNT(*) as total FROM users WHERE DATE(created_at) = '$date'");
+    $count = mysqli_fetch_assoc($count_query)['total'];
+    
+    $growth_labels[] = $display_date;
+    $growth_data[] = $count;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +38,7 @@ $recent_users = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DES
     <title>Velora Admin | Dashboard</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body { background: var(--cyber-black); color: var(--white); background-image: none; }
         .admin-sidebar { width: 260px; height: 100vh; background: var(--cyber-black); border-right: 2px solid var(--primary-pink); padding: 30px; position: fixed; }
@@ -48,6 +61,7 @@ $recent_users = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DES
             <a href="dashboard.php" class="nav-link active"><i class="ph ph-chart-pie"></i> Dashboard</a>
             <a href="manage_users.php" class="nav-link"><i class="ph ph-users"></i> Pengguna</a>
             <a href="manage_content.php" class="nav-link"><i class="ph ph-article"></i> Konten</a>
+            <a href="manage_reports.php" class="nav-link"><i class="ph ph-warning"></i> Laporan</a>
             <a href="../home.php" class="nav-link" style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;"><i class="ph ph-house"></i> Kembali ke App</a>
         </nav>
     </div>
@@ -72,6 +86,12 @@ $recent_users = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DES
                 <span style="font-size: 12px; font-weight: 800; color: var(--electric-purple);">PESAN</span>
                 <h2 style="font-size: 32px; margin-top: 5px;"><?php echo $total_messages; ?></h2>
             </div>
+        </div>
+
+        <!-- Growth Chart -->
+        <div style="margin-top: 40px; background: var(--white); padding: 30px; border-radius: 20px; border: 3px solid var(--primary-pink); box-shadow: 8px 8px 0 var(--primary-pink);">
+            <h3 style="color: var(--cyber-black); margin-bottom: 20px;">Pertumbuhan Pengguna (7 Hari Terakhir)</h3>
+            <canvas id="growthChart" style="width: 100%; height: 250px;"></canvas>
         </div>
 
         <div style="margin-top: 50px;">
@@ -100,5 +120,39 @@ $recent_users = mysqli_query($conn, "SELECT * FROM users ORDER BY created_at DES
             </table>
         </div>
     </div>
+
+    <script>
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: <?php echo json_encode($growth_labels); ?>,
+                datasets: [{
+                    label: 'User Baru',
+                    data: <?php echo json_encode($growth_data); ?>,
+                    borderColor: '#FF85A1',
+                    backgroundColor: 'rgba(255, 133, 161, 0.1)',
+                    borderWidth: 4,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#FF85A1',
+                    pointBorderColor: '#fff',
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 </html>

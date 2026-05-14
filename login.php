@@ -12,9 +12,13 @@ if(isset($_POST['login'])){
     if(mysqli_num_rows($query) > 0){
         $user = mysqli_fetch_assoc($query);
         if(password_verify($password, $user['password'])){
-            $_SESSION['user'] = $user;
-            header("Location: home.php");
-            exit();
+            if($user['is_banned'] == 1){
+                $error = "Akun Anda telah diblokir oleh admin!";
+            } else {
+                $_SESSION['user'] = $user;
+                header("Location: home.php");
+                exit();
+            }
         } else {
             $error = "Kata sandi salah!";
         }

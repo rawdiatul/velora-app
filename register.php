@@ -9,15 +9,19 @@ if(isset($_POST['register'])){
     $username = mysqli_real_escape_string($conn, $_POST['username']);
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    
+    // Logika Token Admin
+    $admin_token = $_POST['admin_token'];
+    $role = ($admin_token === 'VELADM') ? 'admin' : 'user';
 
     // Cek apakah email atau username sudah ada
     $check_query = mysqli_query($conn, "SELECT * FROM users WHERE email='$email' OR username='$username'");
     if(mysqli_num_rows($check_query) > 0){
         $error = "Username atau Email sudah terdaftar!";
     } else {
-        $query = mysqli_query($conn, "INSERT INTO users(username, email, password) VALUES('$username', '$email', '$password')");
+        $query = mysqli_query($conn, "INSERT INTO users(username, email, password, role) VALUES('$username', '$email', '$password', '$role')");
         if($query){
-            $success = "Akun berhasil dibuat! Silakan login.";
+            $success = "Akun " . ($role === 'admin' ? 'Admin ' : '') . "berhasil dibuat! Silakan login.";
             header("refresh:2;url=login.php");
         } else {
             $error = "Gagal mendaftar, coba lagi.";
@@ -54,6 +58,10 @@ include 'includes/header.php';
             <div class="form-group">
                 <label>Kata Sandi</label>
                 <input type="password" name="password" class="input-field" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+                <label>Admin Token (Opsional)</label>
+                <input type="password" name="admin_token" class="input-field" placeholder="Masukkan kode jika ada">
             </div>
             <button type="submit" name="register" class="btn btn-primary mt-20">Buat Akun</button>
         </form>

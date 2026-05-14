@@ -58,6 +58,7 @@ $circles = mysqli_query($conn, "SELECT * FROM circles ORDER BY created_at DESC")
             <a href="dashboard.php" class="nav-link"><i class="ph ph-chart-pie"></i> Dashboard</a>
             <a href="manage_users.php" class="nav-link"><i class="ph ph-users"></i> Pengguna</a>
             <a href="manage_content.php" class="nav-link active"><i class="ph ph-article"></i> Konten</a>
+            <a href="manage_reports.php" class="nav-link"><i class="ph ph-warning"></i> Laporan</a>
             <a href="../home.php" class="nav-link" style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;"><i class="ph ph-house"></i> Kembali ke App</a>
         </nav>
     </div>

@@ -95,6 +95,9 @@ include 'includes/header.php';
                 <i class="ph ph-chat-circle"></i> 
                 <span><?php echo mysqli_num_rows($comments_query); ?></span>
             </div>
+            <div class="action-btn" onclick="openReportModal(<?php echo $post['id']; ?>)">
+                <i class="ph ph-warning-circle"></i>
+            </div>
         </div>
     </div>
 
@@ -128,6 +131,31 @@ include 'includes/header.php';
             </button>
         </form>
     </div>
+    
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal-content">
+            <div class="flex-between mb-10">
+                <h3>Laporkan Postingan</h3>
+                <i class="ph ph-x" style="font-size: 24px; cursor: pointer;" onclick="Velora.closeModal('report-modal')"></i>
+            </div>
+            <p style="font-size: 13px; color: var(--gray-dark); margin-bottom: 20px;">Mengapa Anda melaporkan postingan ini?</p>
+            <form action="report_post.php" method="POST">
+                <input type="hidden" name="post_id" id="report_post_id">
+                <div class="form-group">
+                    <select name="reason" class="input-field" required>
+                        <option value="">Pilih Alasan...</option>
+                        <option value="Spam">Spam</option>
+                        <option value="Pelecehan">Pelecehan atau Bullying</option>
+                        <option value="Konten Tidak Pantas">Konten Tidak Pantas</option>
+                        <option value="Ujaran Kebencian">Ujaran Kebencian</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary mt-20" style="background: #ff4d4d; border-color: #d63031;">Kirim Laporan</button>
+            </form>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -154,6 +182,11 @@ function likePost(postId, btn) {
             countSpan.innerText = parseInt(countSpan.innerText) - 1;
         }
     });
+}
+
+function openReportModal(postId) {
+    document.getElementById('report_post_id').value = postId;
+    Velora.openModal('report-modal');
 }
 </script>
 
